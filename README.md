@@ -4,7 +4,7 @@
 [![Python](https://img.shields.io/pypi/pyversions/codey-review.svg)](https://pypi.org/project/codey-review/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
-Production grade multi-agent AI code review system. Codey orchestrates four specialist agents (security, code quality, testing, indexing) over a commit diff, then emits a structured verdict with a recommendation.
+Multi-agent AI code review CLI. Codey orchestrates four specialist agents (security, code quality, testing, indexing) over a commit diff, then emits a structured verdict with a recommendation.
 
 Built on LangGraph with tree-sitter AST caching and jedi based reverse dependency lookup.
 
@@ -155,7 +155,7 @@ codey review <commit>   # review a specific commit
 `codey eval` scores review quality against a golden dataset of synthetic repositories with hand-annotated injected issues. Each scenario runs the full review pipeline and the findings are scored for precision, recall, F1, severity calibration, recommendation correctness, and evidence grounding (verbatim and anchored in the diff/source).
 
 ```bash
-codey eval                 # real mode — uses your configured LLMs (judge on)
+codey eval                 # real mode, uses your configured LLMs (judge on)
 codey eval --mode fake     # deterministic stub LLM, no API key (CI-safe)
 codey eval --json          # machine-readable report for CI gates
 codey eval --tag deterministic --mode fake   # only deterministic scenarios
